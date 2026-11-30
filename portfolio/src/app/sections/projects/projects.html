@@ -39,11 +39,12 @@
 					</h3>
 					<p class="card__desc">{{ project.shortDescription }}</p>
 
-					<ul class="card__tech" aria-label="Built with">
-						@for (tech of project.tech; track tech) {
-							<li>{{ tech }}</li>
-						}
-					</ul>
+					<app-tag-list
+						class="card__tech"
+						[tags]="project.tech"
+						label="Built with"
+						(more)="open(i)"
+					/>
 
 					<span class="card__link" aria-hidden="true">
 						Read more

@@ -1,0 +1,29 @@
+<ul #list class="tags" [attr.aria-label]="label()">
+	@for (tag of tags(); track tag; let i = $index) {
+		<li class="tag" [class.is-hidden]="i >= shown()">{{ tag }}</li>
+	}
+
+	<!-- Always rendered, so its width is known before it's needed. Screen readers skip it: they
+	     already read the hidden tags in the list above. -->
+	<li
+		#moreTag
+		class="tag tag--more"
+		[class.is-hidden]="!hidden()"
+		aria-hidden="true"
+		(pointerenter)="onPointerEnter($event)"
+		(pointerleave)="onPointerLeave($event)"
+		(pointerdown)="onPointerDown($event)"
+		(pointerup)="onPointerUp($event)"
+		(pointercancel)="onPointerUp($event)"
+		(contextmenu)="$event.preventDefault()"
+		(click)="onClick()"
+	>
+		+{{ hidden() }} more
+	</li>
+</ul>
+
+<div #rest class="rest" [class.is-open]="restOpen()" aria-hidden="true">
+	@for (tag of tags().slice(shown()); track tag) {
+		<span class="tag">{{ tag }}</span>
+	}
+</div>

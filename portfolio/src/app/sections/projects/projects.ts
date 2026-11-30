@@ -11,6 +11,7 @@ import {
 import { PROJECTS } from '../../data/projects';
 import { PROFILE } from '../../data/social';
 import { Icon } from '../../shared/icon/icon';
+import { TagList } from '../../shared/tag-list/tag-list';
 import { ProjectDialog } from './project-dialog/project-dialog';
 
 /** The query parameter that links to a project's details, as in `/?project=faculty-flow`. */
@@ -22,7 +23,7 @@ const SECTION_ID = 'projects';
 @Component({
 	selector: 'app-project',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [Icon, ProjectDialog],
+	imports: [Icon, ProjectDialog, TagList],
 	templateUrl: './projects.html',
 	styleUrl: './projects.scss',
 })

@@ -1,0 +1,86 @@
+:host {
+	position: relative;
+	display: block;
+}
+
+.tags {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+}
+
+.tag {
+	padding: 0.25rem 0.7rem;
+	border-radius: 999px;
+	background: var(--sage-200);
+	font-size: 0.8125rem;
+	font-weight: 500;
+	color: var(--ink-muted);
+}
+
+.tag--more {
+	// Above the full-card button of a project card, so it gets the pointer itself.
+	position: relative;
+	z-index: 1;
+	background: none;
+	box-shadow: inset 0 0 0 1px var(--sage-300);
+	color: var(--forest);
+	// Every one-digit count is as wide as the one that was measured.
+	font-variant-numeric: tabular-nums;
+	cursor: pointer;
+	// A long press shows the hidden tags, not a text selection or the phone's menu.
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-touch-callout: none;
+}
+
+// Still laid out at full width, so the list can measure it, but out of the flow and out of sight.
+.tag.is-hidden {
+	position: absolute;
+	top: 0;
+	left: 0;
+	opacity: 0;
+	pointer-events: none;
+}
+
+// The hidden tags, above the "+N more" tag (TagList.showRest sets --x and --y).
+.rest {
+	position: absolute;
+	z-index: 2;
+	bottom: calc(100% - var(--y, 0px) + 0.5rem);
+	left: var(--x, 0px);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	width: max-content;
+	max-width: 100%;
+	padding: 0.5rem;
+	border-radius: 1rem;
+	background: var(--forest);
+	box-shadow: var(--shadow-lg);
+	pointer-events: none;
+	visibility: hidden;
+	opacity: 0;
+	translate: 0 0.25rem;
+	transition:
+		opacity 0.2s,
+		translate 0.2s var(--ease),
+		visibility 0s 0.2s;
+
+	&.is-open {
+		visibility: visible;
+		opacity: 1;
+		translate: 0;
+		transition-delay: 0s;
+	}
+
+	.tag {
+		background: rgb(255 255 255 / 0.12);
+		color: var(--milk);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		translate: none;
+	}
+}

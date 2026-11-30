@@ -191,18 +191,13 @@
 	color: var(--ink-muted);
 }
 
+// Two rows of tags on a phone and three on the wider screens' cards; the rest go behind a
+// "+N more" tag (see TagList), and the details list every one of them.
 .card__tech {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.4rem;
+	--tag-rows: 2;
 
-	li {
-		padding: 0.25rem 0.7rem;
-		border-radius: 999px;
-		background: var(--sage-200);
-		font-size: 0.8125rem;
-		font-weight: 500;
-		color: var(--ink-muted);
+	@media (min-width: 48rem) {
+		--tag-rows: 3;
 	}
 }
 
