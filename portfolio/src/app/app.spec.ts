@@ -11,6 +11,9 @@ describe('App', () => {
 		}).compileComponents();
 	});
 
+	// Opening a project writes it into the URL, which would carry over into the next test.
+	afterEach(() => window.history.replaceState(null, '', '/'));
+
 	async function render(): Promise<HTMLElement> {
 		const fixture = TestBed.createComponent(App);
 		await fixture.whenStable();
@@ -67,6 +70,12 @@ describe('App', () => {
 		}
 	});
 
+	it('should give every project a unique slug that is safe in a URL', () => {
+		const slugs = PROJECTS.map((p) => p.slug);
+		expect(new Set(slugs).size).toBe(slugs.length);
+		for (const slug of slugs) expect(slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+	});
+
 	it("should open a project's details from its card", async () => {
 		const fixture = await renderWithDialog();
 		const project = PROJECTS[1];
@@ -103,5 +112,54 @@ describe('App', () => {
 
 		await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
 		expect(document.activeElement).toBe(card);
+	});
+
+	it('should put the open project in the URL and take it out again on close', async () => {
+		const fixture = await renderWithDialog();
+		const project = PROJECTS[1];
+
+		(fixture.nativeElement.querySelectorAll('.card__open')[1] as HTMLButtonElement).click();
+		await fixture.whenStable();
+		expect(window.location.search).toBe(`?project=${project.slug}`);
+		expect(window.location.hash).toBe('#projects');
+
+		document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+		await fixture.whenStable();
+		expect(window.location.search).toBe('');
+	});
+
+	it('should open the project a link points at, and hand focus to its card on close', async () => {
+		const index = 2;
+		// Without the section hash, which a copied link has but a typed one may not.
+		window.history.replaceState(null, '', `/?project=${PROJECTS[index].slug}`);
+		// Not renderWithDialog: the open details have to load the dialog without waiting for idle,
+		// and forcing the block to render again would recreate the dialog that already opened.
+		const fixture = TestBed.createComponent(App);
+		await fixture.whenStable();
+
+		await vi.waitFor(() =>
+			expect(document.querySelector('[role="dialog"] h2')?.textContent).toContain(
+				PROJECTS[index].name,
+			),
+		);
+
+		document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+		await fixture.whenStable();
+
+		await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
+		expect(document.activeElement).toBe(
+			fixture.nativeElement.querySelectorAll('.card__open')[index],
+		);
+		expect(window.location.search).toBe('');
+		// The hash it was given brought the page to the projects; it stays to mark where it is.
+		expect(window.location.hash).toBe('#projects');
+	});
+
+	it("should drop a link to a project that doesn't exist and show the page as usual", async () => {
+		window.history.replaceState(null, '', '/?project=no-such-project');
+		await renderWithDialog();
+
+		expect(document.querySelector('[role="dialog"]')).toBeNull();
+		expect(window.location.search).toBe('');
 	});
 });

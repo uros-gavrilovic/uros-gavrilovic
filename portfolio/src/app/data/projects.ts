@@ -8,14 +8,17 @@ const PLACEHOLDER_GALLERY: readonly GalleryImage[] = [
 
 export const PROJECTS: readonly Project[] = [
 	{
+		slug: 'faculty-flow',
 		name: 'Faculty Flow',
 		shortDescription:
-			'Microservice-based scheduling and reservation system with async inter-service messaging and a JWT-secured API gateway.',
+			'Full-stack microservice-based scheduling and reservation system with async inter-service messaging and a JWT-secured API gateway.',
 		longDescription: [
-			'Faculty Flow is a scheduling and reservation system built as a set of Spring Boot microservices.',
+			'Faculty Flow is a scheduling and reservation system built as a set of Spring Boot microservices. The project is a multi-module Maven project with a shared core library.',
+			'Data is persisted in a single PostgreSQL container that’s split in multiple schemas, each owned by a microservice. The database layer is setup by Flyway migration scripts.',
+			'I tested the controller, entity and service layers using JUnit and Mockito testing libraries.',
 			'The services talk to each other asynchronously through Kafka, and every request comes in through a Spring Cloud Gateway that checks its JWT before passing it on. Everything is containerized with Docker.',
 		],
-		tech: ['Spring Boot', 'Spring Cloud Gateway', 'Kafka', 'Docker'],
+		tech: ['Java', 'Spring Boot', 'Hibernate', 'PostgreSQL', 'Spring Cloud Gateway', 'Kafka', 'Docker', 'JUnit', 'Spring Security'],
 		icon: 'calendar',
 		cover: 'images/project/faculty-flow/cover.webp',
 		href: 'https://github.com/uros-gavrilovic/faculty-flow',
@@ -26,6 +29,7 @@ export const PROJECTS: readonly Project[] = [
 		],
 	},
 	{
+		slug: 'wajfinder',
 		name: 'WajFinder',
 		shortDescription:
 			'Dijkstra-based route finder between cities, weighing distance against danger and resource cost, with a graph database behind it.',
@@ -46,6 +50,7 @@ export const PROJECTS: readonly Project[] = [
 		],
 	},
 	{
+		slug: 'templatron',
 		name: 'Templatron',
 		shortDescription:
 			'Lightweight micro-service that generates dynamic PDF documents from templates on demand, later adopted internally for business use.',
@@ -63,12 +68,19 @@ export const PROJECTS: readonly Project[] = [
 		]
 	},
 	{
-		name: 'Hevi',
+		slug: 'hevi',
+		name: 'Hevi (In Progress)',
 		shortDescription:
-			'Fitness center management platform with an Angular web app, a React Native mobile app and a tested Spring back end on Azure.',
+			'Fitness center management web and phone-native app. Keeps track of memberships for both employees and members and allows creation of custom workout plans. ',
 		longDescription: [
-			'Hevi is a platform for running a fitness center: an Angular web app, a React Native mobile app, and a Spring back end hosted on Azure.',
+			'Hevi is a multi-platform app for running a successful fitness center: an Angular web app for trainers, a React Native mobile app for members, and a common Spring back-end.',
+			'Angular web-app allows trainers and employees to keep track of memberships and key performance indicators - membership count, attendance, financial etc. Trainers can create custom made workout plans for each member.',
+			'React Native mobile offers members to easily check-in, log their workouts and have progress statistics all in one place. Trainees can view the workout plans given to them by their trainers or simply create their own.',
 			'The back end keeps its data in PostgreSQL, queried with jOOQ and migrated with Flyway, and is covered by tests.',
+			'Back-end is written in Java 25 in Spring Boot framework. It stores data in PostgreSQL, queried both by Hibernate ORM and jOOQ and migrated with Flyway. Unit tests are written using JUnit and Mockito.',
+			'This project started out as a huge passion project of mine. It allowed me to combine my two biggest hobbies - software development and fitness. There are many implementation of previous system on my GitHub (such as FitMaster and FitnessMaster) but I’ve decided to start this one from scratch, refine and expand the application based on the latest feedback and insights, incorporating the needs and requirements of fitness centers that have expressed interest in adopting it.',
+			'Previously this project has been a huge bite for me - I’ve had big ideas and knowledge to implement functionalities but never had the actual time or the man-power to carry it all on my own. Well, until AI came along - now’s the time!',
+			'There are couple of ideas that I’m considering to add in the future - such as integration with fitness devices to log exercise data and Google calendar to allow easier workout scheduling',
 		],
 		tech: ['Spring', 'Angular', 'React Native', 'PostgreSQL', 'jOOQ', 'Flyway'],
 		icon: 'dumbbell',

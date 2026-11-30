@@ -1,4 +1,4 @@
-<section id="projects" class="section projects" aria-labelledby="projects-title">
+<section [id]="sectionId" class="section projects" aria-labelledby="projects-title">
 	<div class="container">
 		<header class="section-head reveal">
 			<p class="eyebrow">03 · Projects</p>
@@ -27,7 +27,13 @@
 					</span>
 
 					<h3 class="card__title">
-						<button type="button" class="card__open" aria-haspopup="dialog" (click)="open(i)">
+						<button
+							#cardButton
+							type="button"
+							class="card__open"
+							aria-haspopup="dialog"
+							(click)="open(i)"
+						>
 							{{ project.name }}
 						</button>
 					</h3>
@@ -56,12 +62,14 @@
 		</div>
 	</div>
 
-	<!-- PrimeNG's dialog code loads once the page is idle, keeping it out of the first load. -->
-	@defer (on idle) {
+	<!-- PrimeNG's dialog code loads once the page is idle, keeping it out of the first load,
+	     or straight away when a link opens the page on a project. -->
+	@defer (on idle; when detailsOpen()) {
 		<app-project-dialog
 			[project]="projects[selected()]"
 			[tone]="selected() % 4"
 			[(visible)]="detailsOpen"
+			[returnFocusTo]="cardButtons()[selected()]?.nativeElement"
 		/>
 	}
 </section>

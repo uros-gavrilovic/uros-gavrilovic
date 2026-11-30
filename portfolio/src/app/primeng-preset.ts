@@ -37,12 +37,14 @@ export const MatchaPreset = definePreset(
 					gap: '1rem',
 				},
 				// The content pads its own bottom so the dialog still ends with a margin when a project
-				// has no footer (no repository link); the footer then needs no top padding of its own.
+				// has no footer (no repository link). When there is a footer, styles.scss drops that
+				// padding and the footer's top padding takes over, so text scrolling out of the content
+				// is cut off a full margin above the button instead of right against it.
 				content: {
 					padding: `0 ${dialogPadding} ${dialogPadding}`,
 				},
 				footer: {
-					padding: `0 ${dialogPadding} ${dialogPadding}`,
+					padding: dialogPadding,
 					gap: '0.75rem',
 				},
 			},

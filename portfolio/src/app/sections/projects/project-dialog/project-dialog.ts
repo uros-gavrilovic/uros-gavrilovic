@@ -1,12 +1,12 @@
 import {
 	ChangeDetectionStrategy,
 	Component,
-	DOCUMENT,
 	effect,
 	ElementRef,
 	inject,
 	input,
 	model,
+	untracked,
 	viewChild,
 } from '@angular/core';
 import { Dialog } from 'primeng/dialog';
@@ -29,6 +29,12 @@ export class ProjectDialog {
 	/** Colour of the icon badge, matching the project's card. */
 	readonly tone = input(0);
 	readonly visible = model(false);
+	/**
+	 * Where focus goes when the dialog closes: the project's card, so keyboard users carry on from
+	 * it. Given rather than read from what had focus on opening, since nothing has when a link
+	 * opened the dialog, and Safari doesn't focus a button that is clicked.
+	 */
+	readonly returnFocusTo = input<HTMLElement>();
 
 	/** Closes the dialog on a press on the backdrop, but not on one inside the dialog. */
 	protected readonly closeOnBackdrop = {
@@ -40,23 +46,20 @@ export class ProjectDialog {
 	};
 
 	private readonly closeButton = viewChild<ElementRef<HTMLButtonElement>>('closeButton');
-	/** What had focus before the dialog opened: the card that opened it. */
-	private opener: HTMLElement | null = null;
 
 	constructor() {
-		const document = inject(DOCUMENT);
 		const smoothScroll = inject(SmoothScroll);
+		let wasOpen = false;
 		effect(() => {
-			if (this.visible()) {
+			const open = this.visible();
+			if (open) {
 				// While the dialog is open, the browser scrolls it natively and PrimeNG locks the page.
 				smoothScroll.pause();
-				this.opener = document.activeElement as HTMLElement | null;
 			} else {
 				smoothScroll.resume();
-				// Keyboard users carry on from the card they opened.
-				this.opener?.focus({ preventScroll: true });
-				this.opener = null;
+				if (wasOpen) untracked(this.returnFocusTo)?.focus({ preventScroll: true });
 			}
+			wasOpen = open;
 		});
 	}
 

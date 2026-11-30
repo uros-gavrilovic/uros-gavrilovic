@@ -4,6 +4,7 @@ import { ProjectDialog } from './project-dialog';
 
 describe('ProjectDialog', () => {
 	const project: Project = {
+		slug: 'test-project',
 		name: 'Test project',
 		shortDescription: 'Short.',
 		longDescription: ['Long.'],

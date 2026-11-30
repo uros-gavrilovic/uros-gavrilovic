@@ -306,6 +306,44 @@ svg {
 	}
 }
 
+// A dialog's content is its scroll box. With a footer below it, the footer's top padding is the gap
+// (see primeng-preset.ts), so scrolled text never runs into the footer's button.
+.p-dialog-content:has(+ .p-dialog-footer) {
+	padding-bottom: 0;
+}
+
+// While more of a dialog's content lies below, the last visible lines fade into the background
+// instead of being cut off. The fade is drawn over the text rather than masking the box, so the
+// scrollbar stays solid. It follows the content's own scroll: with nothing to scroll there is no
+// timeline and it stays hidden, and near the end it fades out so the last line is never covered.
+@supports (animation-timeline: scroll()) {
+	.p-dialog-content::after {
+		content: '';
+		position: sticky;
+		bottom: 0;
+		display: block;
+		height: 3rem;
+		// Overlaps the content above instead of adding to its scroll height.
+		margin-top: -3rem;
+		background: linear-gradient(transparent, var(--milk));
+		pointer-events: none;
+		opacity: 0;
+		animation: dialog-more-below linear both;
+		animation-timeline: scroll();
+	}
+}
+
+@keyframes dialog-more-below {
+	from,
+	85% {
+		opacity: 1;
+	}
+
+	to {
+		opacity: 0;
+	}
+}
+
 // Scroll-linked fade-in where the browser supports it (pure CSS; no-op elsewhere).
 // The range ends once an element has fully scrolled into view, so content at the very
 // bottom of the page is always fully shown, even on tall screens.

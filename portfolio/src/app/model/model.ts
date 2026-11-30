@@ -6,6 +6,7 @@ export interface GalleryImage {
 }
 
 export interface Project {
+	slug: string;
 	name: string;
 	shortDescription: string;
 	longDescription: readonly string[];
