@@ -1,0 +1,40 @@
+:host {
+	display: block;
+}
+
+// The round .icon-link button, at the size of the header's brand mark.
+.toggle {
+	width: 2.375rem;
+	height: 2.375rem;
+	font-size: 1.05rem;
+}
+
+// Sun and moon share the button's one grid cell. Switching turns the one going off away and
+// the other in, both the same way round.
+app-icon {
+	grid-area: 1 / 1;
+	transition:
+		opacity 0.3s,
+		rotate 0.5s var(--ease),
+		scale 0.5s var(--ease);
+}
+
+.toggle.is-dark .sun {
+	opacity: 0;
+	rotate: 90deg;
+	scale: 0.5;
+}
+
+.toggle:not(.is-dark) .moon {
+	opacity: 0;
+	rotate: -90deg;
+	scale: 0.5;
+}
+
+@media (max-width: 25rem) {
+	.toggle {
+		width: 2.125rem;
+		height: 2.125rem;
+		font-size: 1rem;
+	}
+}

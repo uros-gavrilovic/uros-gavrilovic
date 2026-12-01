@@ -26,7 +26,11 @@ iframe {
 }
 
 // Same white, border and radius as LinkedIn's card, so the post fades in over it seamlessly.
+// LinkedIn's card is light in both themes. PrimeNG sets its variables on <html>, where they take
+// the page's theme, so the placeholder's grey is taken again here, from the contact section's day
+// palette.
 .skeleton {
+	--p-skeleton-background: var(--sage-100);
 	position: absolute;
 	inset: 0 0 auto;
 	display: grid;

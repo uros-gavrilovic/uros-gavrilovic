@@ -20,14 +20,14 @@ export const MatchaPreset = definePreset(
 			mask: {
 				// A tint only, no backdrop blur: re-blurring the whole page on every frame made the
 				// dialog's opening and its gallery stutter.
-				background: 'rgb(35 38 29 / 0.6)',
+				background: 'var(--scrim)',
 			},
 		},
 		components: {
 			dialog: {
 				root: {
 					background: 'var(--milk)',
-					borderColor: 'rgb(255 255 255 / 0.6)',
+					borderColor: 'var(--sheen)',
 					color: 'var(--ink)',
 					borderRadius: '1.5rem',
 					shadow: 'var(--shadow-lg)',

@@ -21,9 +21,9 @@
 	gap: 1rem;
 	margin-bottom: 1.25rem;
 	padding: 1.5rem;
-	border: 1px solid rgb(255 255 255 / 0.5);
+	border: 1px solid var(--sheen);
 	border-radius: 1.25rem;
-	background: rgb(243 240 234 / 0.75);
+	background: color-mix(in srgb, var(--milk) 75%, transparent);
 	box-shadow: 0 1px 2px rgb(35 38 29 / 0.05);
 	break-inside: avoid;
 	counter-reset: skills;

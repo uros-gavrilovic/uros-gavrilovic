@@ -17,6 +17,8 @@ export type IconName =
 	| 'graduation-cap'
 	| 'linkedin'
 	| 'mail'
+	| 'moon'
+	| 'sun'
 	| 'users'
 	| 'x';
 

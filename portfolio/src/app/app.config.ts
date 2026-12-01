@@ -10,7 +10,9 @@ export const appConfig: ApplicationConfig = {
 			license: environment.primeUiLicense,
 			theme: {
 				preset: MatchaPreset,
-				options: { darkModeSelector: '.app-dark' }, // The site is light-only, so tie PrimeNG's dark mode to a class that's never set.
+				// The preset takes its colours from the site's palette, which switches with the theme
+				// itself (see styles.scss), so PrimeNG's own dark mode is tied to a class that's never set.
+				options: { darkModeSelector: '.app-dark' },
 			},
 		}),
 	],

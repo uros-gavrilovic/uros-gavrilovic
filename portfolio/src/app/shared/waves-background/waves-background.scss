@@ -32,6 +32,18 @@
 	--loop: var(--drift);
 }
 
+// By night the sky is dark, so the hills step down from olive to the contact section's forest
+// (it keeps the day palette in both themes), and their patches dim to match.
+:host-context([data-theme='dark']) .layer {
+	--matcha: #4b5732;
+	--olive: #3f482d;
+	--forest: #343a28;
+	--deep: #23261d;
+	--sage-300: #5d6646;
+	--sage-200: #6f775a;
+	--cream: #8f8b7c;
+}
+
 @keyframes drift {
 	to {
 		transform: translateX(50%);

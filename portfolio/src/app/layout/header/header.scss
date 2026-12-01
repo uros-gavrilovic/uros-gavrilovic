@@ -7,17 +7,19 @@
 
 .header {
 	height: var(--header-h);
-	border-bottom: 1px solid rgb(35 38 29 / 0.08);
-	background: rgb(243 240 234 / 0.78);
+	border-bottom: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+	background: color-mix(in srgb, var(--milk) 78%, transparent);
 	-webkit-backdrop-filter: blur(14px) saturate(1.4);
 	backdrop-filter: blur(14px) saturate(1.4);
 }
 
+// The links and the theme toggle after them are spaced alike.
 .header__inner {
+	--gap: clamp(0.625rem, 3vw, 2.25rem);
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 1rem;
+	gap: var(--gap);
 	height: 100%;
 }
 
@@ -52,9 +54,14 @@
 	background: var(--olive);
 }
 
+// Pushed right, with the theme toggle after it.
+.header__nav {
+	margin-left: auto;
+}
+
 .nav {
 	display: flex;
-	gap: clamp(0.875rem, 3vw, 2.25rem);
+	gap: var(--gap);
 }
 
 .nav__link {
@@ -96,5 +103,18 @@
 
 	.nav__link {
 		font-size: 0.875rem;
+	}
+}
+
+// The smallest phones fit the mark, the links and the theme toggle on one line.
+@media (max-width: 25rem) {
+	.brand__mark {
+		width: 2.125rem;
+		height: 2.125rem;
+	}
+
+	// 12px on a 320px screen, growing to 13px at 360px.
+	.nav__link {
+		font-size: clamp(0.75rem, 0.25rem + 2.5vw, 0.8125rem);
 	}
 }

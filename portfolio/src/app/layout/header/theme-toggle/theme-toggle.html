@@ -1,0 +1,11 @@
+<button
+	type="button"
+	class="icon-link toggle"
+	[class.is-dark]="dark()"
+	[attr.aria-label]="label()"
+	[title]="label()"
+	(click)="theme.toggle()"
+>
+	<app-icon class="sun" name="sun" />
+	<app-icon class="moon" name="moon" />
+</button>
