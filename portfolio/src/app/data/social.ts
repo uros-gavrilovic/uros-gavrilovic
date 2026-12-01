@@ -1,7 +1,7 @@
 import { SocialLink } from '../model/model';
 
 export const PROFILE = {
-	email: 'urosgavrilovic77@gmail.com',
+	email: 'contact@uros-gavrilovic.dev',
 	github: 'https://github.com/uros-gavrilovic',
 	linkedin: 'https://www.linkedin.com/in/gavrilovic-uros',
 } as const;
